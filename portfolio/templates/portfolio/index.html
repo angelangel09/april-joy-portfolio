@@ -1,0 +1,886 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal portfolio of April Joy R. Coming — UI/UX Design Enthusiast & BS Computer Science student at Palawan State University - Rizal Campus.">
+    <title>April Joy R. Coming — UI/UX Design Enthusiast</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+</head>
+<body class="is-loading">
+    <!-- Subtle Page Loader -->
+    <div class="page-loader" id="pageLoader" aria-hidden="true">
+        <div class="loader-glass">
+            <span class="loader-monogram">AJ.</span>
+            <span class="loader-shimmer"></span>
+        </div>
+    </div>
+
+    <!-- Ambient Liquid Glass Lighting Layer -->
+    <div class="ambient-canvas" aria-hidden="true">
+        <div class="ambient-orb orb-rose"></div>
+        <div class="ambient-orb orb-lavender"></div>
+        <div class="ambient-orb orb-ivory-glow"></div>
+        <div class="ambient-orb orb-rose-lower"></div>
+        <div class="cursor-aura" id="cursorAura"></div>
+    </div>
+
+    <!-- Floating Capsule Liquid Glass Navigation Bar -->
+    <header class="nav-wrapper" id="siteHeader">
+        <nav class="glass-navbar" aria-label="Primary Navigation">
+            <a href="#home" class="nav-brand" aria-label="April Joy R. Coming Home">
+                <span class="brand-dot"></span>
+                <span class="brand-text">April Joy</span>
+            </a>
+
+            <div class="nav-links-container" id="navLinksContainer">
+                <div class="nav-active-pill" id="navActivePill" aria-hidden="true"></div>
+                <a href="#home" class="nav-link active" data-section="home">Home</a>
+                <a href="#about" class="nav-link" data-section="about">About</a>
+                <a href="#work" class="nav-link" data-section="work">Work</a>
+                <a href="#toolkit" class="nav-link" data-section="toolkit">Toolkit</a>
+                <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+            </div>
+
+            <button
+                type="button"
+                class="nav-hamburger"
+                id="navHamburger"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="mobileNavDrawer"
+            >
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </nav>
+
+        <!-- Mobile Liquid Glass Menu Drawer -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+            <div class="mobile-nav-inner">
+                <a href="#home" class="mobile-nav-link" data-section="home">Home</a>
+                <a href="#about" class="mobile-nav-link" data-section="about">About</a>
+                <a href="#work" class="mobile-nav-link" data-section="work">Work</a>
+                <a href="#toolkit" class="mobile-nav-link" data-section="toolkit">Toolkit</a>
+                <a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="mainContent">
+        <!-- ================================================================
+             1. HERO SECTION — ASYMMETRICAL EDITORIAL SPLIT
+             ================================================================ -->
+        <section id="home" class="section hero-section">
+            <div class="container hero-grid">
+                <!-- Left Editorial Column -->
+                <div class="hero-copy">
+                    <div class="hero-badge glass-pill reveal-up" style="--delay: 0.08s;">
+                        <span class="status-pulse" aria-hidden="true"></span>
+                        <span>{{ owner.headline }}</span>
+                    </div>
+
+                    <h1 class="hero-title reveal-up" style="--delay: 0.16s;">
+                        <span class="title-line-light">April Joy</span>
+                        <span class="title-line-bold">R. Coming<span class="title-accent">.</span></span>
+                    </h1>
+
+                    <p class="hero-interests reveal-up" style="--delay: 0.24s;">
+                        <span>Baking</span>
+                        <span class="interest-dot" aria-hidden="true">&middot;</span>
+                        <span>Photography</span>
+                        <span class="interest-dot" aria-hidden="true">&middot;</span>
+                        <span>Journaling</span>
+                    </p>
+
+                    <p class="hero-lead reveal-up" style="--delay: 0.32s;">
+                        Crafting gentle, intuitive, and human-centered digital interfaces — blending Computer Science foundations with a heartfelt passion for visual storytelling and UI design.
+                    </p>
+
+                    <div class="hero-actions reveal-up" style="--delay: 0.40s;">
+                        <a href="#work" class="btn-glass-primary">
+                            <span>Explore My Portfolio</span>
+                            <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="#contact" class="btn-glass-secondary">
+                            <span>Get In Touch</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Overlapping Portrait Composition -->
+                <div class="hero-visual reveal-scale" style="--delay: 0.22s;">
+                    <div class="portrait-stage" data-parallax="0.06">
+                        <div class="portrait-halo" aria-hidden="true"></div>
+                        <div class="portrait-glass-frame glass-specular">
+                            <img
+                                src="{% static 'portfolio/images/april-portrait.jpg' %}"
+                                alt="Portrait of April Joy R. Coming"
+                                class="portrait-image"
+                            >
+                        </div>
+
+                        <!-- Floating Glass Interest Labels -->
+                        <div class="floating-label label-baking glass-chip" data-float-speed="1">
+                            <span class="chip-dot chip-rose"></span>
+                            <span>Baking</span>
+                        </div>
+
+                        <div class="floating-label label-photography glass-chip" data-float-speed="1.3">
+                            <span class="chip-dot chip-lavender"></span>
+                            <span>Photography</span>
+                        </div>
+
+                        <div class="floating-label label-journaling glass-chip" data-float-speed="0.9">
+                            <span class="chip-dot chip-plum"></span>
+                            <span>Journaling</span>
+                        </div>
+
+                        <div class="floating-label label-campus glass-mini-card">
+                            <span class="mini-kicker">PSU &middot; Rizal Campus</span>
+                            <span class="mini-value">BS Computer Science</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#introduction" class="scroll-cue" aria-label="Scroll to Introduction">
+                <span class="scroll-cue-text">Scroll</span>
+                <span class="scroll-cue-line"></span>
+            </a>
+        </section>
+
+        <!-- ================================================================
+             2. INTRODUCTION — EDITORIAL MAGAZINE SPREAD
+             ================================================================ -->
+        <section id="introduction" class="section intro-section">
+            <div class="container">
+                <div class="intro-spread">
+                    <div class="intro-editorial reveal-up">
+                        <div class="section-eyebrow">
+                            <span class="eyebrow-index">01</span>
+                            <span class="eyebrow-line"></span>
+                            <span class="eyebrow-label">Introduction</span>
+                        </div>
+
+                        <blockquote class="intro-quote">
+                            &ldquo;{{ owner.intro }}&rdquo;
+                        </blockquote>
+
+                        <div class="intro-meta-strip">
+                            <div class="intro-meta-item glass-pill-soft">
+                                <span class="meta-caption">Focus</span>
+                                <span class="meta-val">UI/UX Design</span>
+                            </div>
+                            <div class="intro-meta-item glass-pill-soft">
+                                <span class="meta-caption">Location</span>
+                                <span class="meta-val">Rizal, Palawan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="intro-visual reveal-up" style="--delay: 0.15s;">
+                        <div class="intro-image-frame glass-specular">
+                            <img
+                                src="{% static 'portfolio/images/ui-workspace.jpg' %}"
+                                alt="Aesthetic UI design creative workspace"
+                                class="editorial-img"
+                                loading="lazy"
+                            >
+                        </div>
+                        <div class="intro-floating-note glass-panel glass-specular">
+                            <span class="note-tag">Aspiration</span>
+                            <p class="note-text">Designing thoughtful interfaces that feel effortless, warm, and deeply personal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             3. ABOUT ME — MY LIFE AS A STUDENT
+             ================================================================ -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="about-header reveal-up">
+                    <span class="section-eyebrow">
+                        <span class="eyebrow-index">02</span>
+                        <span class="eyebrow-line"></span>
+                        <span class="eyebrow-label">My Life as a Student</span>
+                    </span>
+                    <h2 class="editorial-display-heading">ABOUT ME</h2>
+                </div>
+
+                <div class="about-composition">
+                    <!-- Left Layered Portrait -->
+                    <div class="about-photo-column reveal-up">
+                        <div class="about-backdrop-accent" aria-hidden="true"></div>
+                        <div class="about-portrait-frame glass-specular">
+                            <img
+                                src="{% static 'portfolio/images/april-portrait.jpg' %}"
+                                alt="April Joy R. Coming, Computer Science Student"
+                                class="about-portrait-img"
+                                loading="lazy"
+                            >
+                        </div>
+                        <div class="about-caption-tag glass-chip">
+                            <span>BSCS Student &middot; Palawan State University</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Floating Translucent Information Panel -->
+                    <div class="about-panel-column reveal-up" style="--delay: 0.14s;">
+                        <div class="about-glass-panel glass-panel glass-specular">
+                            <p class="about-kicker">Academic Journey &amp; Growth</p>
+                            <p class="about-statement">
+                                &ldquo;{{ owner.about_student }}&rdquo;
+                            </p>
+
+                            <div class="about-divider"></div>
+
+                            <div class="about-pillars">
+                                <div class="pillar-item">
+                                    <span class="pillar-num">01</span>
+                                    <div>
+                                        <h3 class="pillar-title">Continuous Learning</h3>
+                                        <p class="pillar-desc">Building strong fundamentals in Computer Science while exploring modern UI/UX systems.</p>
+                                    </div>
+                                </div>
+                                <div class="pillar-item">
+                                    <span class="pillar-num">02</span>
+                                    <div>
+                                        <h3 class="pillar-title">Creative Discipline</h3>
+                                        <p class="pillar-desc">Translating everyday inspiration from baking, photography, and journaling into visual craft.</p>
+                                    </div>
+                                </div>
+                                <div class="pillar-item">
+                                    <span class="pillar-num">03</span>
+                                    <div>
+                                        <h3 class="pillar-title">Future Vision</h3>
+                                        <p class="pillar-desc">Preparing to become a skilled UI/UX designer who creates delightful digital experiences.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             4. MY HOBBIES — ASYMMETRICAL EDITORIAL GALLERY
+             ================================================================ -->
+        <section id="hobbies" class="section hobbies-section">
+            <div class="container">
+                <div class="hobbies-header reveal-up">
+                    <div class="section-eyebrow">
+                        <span class="eyebrow-index">03</span>
+                        <span class="eyebrow-line"></span>
+                        <span class="eyebrow-label">My Hobbies</span>
+                    </div>
+                    <div class="hobbies-heading-row">
+                        <h2 class="section-title">Activities I Enjoy</h2>
+                        <p class="section-subtitle">
+                            Outside the classroom and design canvas, these three creative rituals keep me grounded, inspired, and expressive.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Asymmetrical Editorial Gallery (3 Distinct Proportions) -->
+                <div class="hobbies-editorial-gallery">
+                    <!-- Feature 1: BAKING (Tall Portrait Left) -->
+                    <article class="hobby-piece hobby-baking reveal-up">
+                        <div class="hobby-media-frame">
+                            <img
+                                src="{% static 'portfolio/images/hobby-baking.jpg' %}"
+                                alt="Freshly baked artisan cake and pastries"
+                                class="hobby-img"
+                                loading="lazy"
+                            >
+                        </div>
+                        <div class="hobby-glass-caption glass-panel glass-specular">
+                            <span class="hobby-index">01 / Culinary Craft</span>
+                            <h3 class="hobby-name">Baking</h3>
+                            <p class="hobby-text">
+                                Baking is one of my favorite hobbies. I love making cakes and pastries. It helps me relax and be creative.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Right Stacked Asymmetric Column -->
+                    <div class="hobbies-right-column">
+                        <!-- Feature 2: PHOTOGRAPHY (Wide Landscape Top-Right) -->
+                        <article class="hobby-piece hobby-photography reveal-up" style="--delay: 0.12s;">
+                            <div class="hobby-media-frame">
+                                <img
+                                    src="{% static 'portfolio/images/hobby-photography.jpg' %}"
+                                    alt="Aesthetic camera capturing treasured memories"
+                                    class="hobby-img"
+                                    loading="lazy"
+                                >
+                            </div>
+                            <div class="hobby-glass-caption glass-panel glass-specular">
+                                <span class="hobby-index">02 / Visual Stories</span>
+                                <h3 class="hobby-name">Photography</h3>
+                                <p class="hobby-text">
+                                    I also enjoy photography because it keeps my good memories.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- Feature 3: JOURNALING (Intimate Square Bottom-Right Indented) -->
+                        <article class="hobby-piece hobby-journaling reveal-up" style="--delay: 0.22s;">
+                            <div class="hobby-media-frame">
+                                <img
+                                    src="{% static 'portfolio/images/hobby-journaling.jpg' %}"
+                                    alt="Open aesthetic journal with handwriting and stationery"
+                                    class="hobby-img"
+                                    loading="lazy"
+                                >
+                            </div>
+                            <div class="hobby-glass-caption glass-panel glass-specular">
+                                <span class="hobby-index">03 / Quiet Reflection</span>
+                                <h3 class="hobby-name">Journaling</h3>
+                                <p class="hobby-text">
+                                    Journaling allows me to express myself.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             5. OWNER INFORMATION — PROMINENT LIQUID GLASS DOSSIER PANEL
+             ================================================================ -->
+        <section id="profile" class="section owner-section">
+            <div class="container">
+                <div class="owner-dossier glass-panel glass-specular reveal-up">
+                    <div class="dossier-header">
+                        <div>
+                            <div class="section-eyebrow">
+                                <span class="eyebrow-index">04</span>
+                                <span class="eyebrow-line"></span>
+                                <span class="eyebrow-label">Owner Information</span>
+                            </div>
+                            <h2 class="dossier-title">Personal Profile &amp; Credentials</h2>
+                        </div>
+                        <div class="dossier-badge glass-pill-soft">
+                            <span class="status-pulse" aria-hidden="true"></span>
+                            <span>Focus: {{ owner.focus }}</span>
+                        </div>
+                    </div>
+
+                    <div class="dossier-grid">
+                        <!-- Column 1: Core Personal Details -->
+                        <div class="dossier-details">
+                            <div class="info-row">
+                                <span class="info-label">Name</span>
+                                <span class="info-value">{{ owner.name }}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Address</span>
+                                <span class="info-value">{{ owner.address }}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Program</span>
+                                <span class="info-value">{{ owner.program }}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">School</span>
+                                <span class="info-value">{{ owner.school }}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Focus</span>
+                                <span class="info-value info-highlight">{{ owner.focus }}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Contact Number</span>
+                                <a href="tel:{{ owner.phone }}" class="info-value info-link">{{ owner.phone }}</a>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Email</span>
+                                <a href="mailto:{{ owner.email }}" class="info-value info-link">{{ owner.email }}</a>
+                            </div>
+                        </div>
+
+                        <!-- Column 2: Tools Summary -->
+                        <div class="dossier-tools-column">
+                            <div class="dossier-tool-group">
+                                <h3 class="tool-group-heading">Design Tools</h3>
+                                <ul class="tool-tag-list">
+                                    <li>Figma</li>
+                                    <li>Adobe Photoshop</li>
+                                    <li>Adobe Illustrator</li>
+                                    <li>Canva</li>
+                                </ul>
+                            </div>
+
+                            <div class="dossier-soft-divider"></div>
+
+                            <div class="dossier-tool-group">
+                                <h3 class="tool-group-heading">Development Tools</h3>
+                                <ul class="tool-tag-list">
+                                    <li>Visual Studio Code</li>
+                                    <li>HTML5</li>
+                                    <li>CSS3</li>
+                                    <li>JavaScript</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             6. PROJECT OVERVIEW — EDITORIAL CASE STUDY & MOCKUP
+             ================================================================ -->
+        <section id="work" class="section project-section">
+            <div class="container">
+                <div class="project-header reveal-up">
+                    <div class="section-eyebrow">
+                        <span class="eyebrow-index">05</span>
+                        <span class="eyebrow-line"></span>
+                        <span class="eyebrow-label">Featured Work</span>
+                    </div>
+                    <h2 class="section-title">Project Overview</h2>
+                </div>
+
+                <div class="project-showcase">
+                    <!-- Left: Layered Liquid Glass Website Preview Mockup -->
+                    <div class="project-mockup-stage reveal-up">
+                        <div class="browser-mockup glass-panel glass-specular">
+                            <div class="browser-topbar">
+                                <div class="browser-dots" aria-hidden="true">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <div class="browser-url-bar">apriljoy.portfolio / ui-showcase</div>
+                            </div>
+                            <div class="browser-canvas">
+                                <img
+                                    src="{% static 'portfolio/images/ui-workspace.jpg' %}"
+                                    alt="Preview of April Joy's responsive UI portfolio"
+                                    class="mockup-bg-img"
+                                    loading="lazy"
+                                >
+                                <!-- Mini Liquid Glass UI Overlay Preview -->
+                                <div class="mockup-ui-overlay">
+                                    <div class="mockup-mini-nav">
+                                        <span>AJ.</span>
+                                        <span class="mockup-dots-row"><i></i><i></i><i></i></span>
+                                    </div>
+                                    <div class="mockup-mini-hero">
+                                        <span class="mockup-mini-badge">UI/UX DESIGN</span>
+                                        <h4>April Joy R. Coming</h4>
+                                        <p>Baking &middot; Photography &middot; Journaling</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Overlapping Mobile Preview Card -->
+                        <div class="mobile-preview-card glass-panel glass-specular" data-parallax="-0.04">
+                            <div class="mobile-notch" aria-hidden="true"></div>
+                            <div class="mobile-preview-body">
+                                <img
+                                    src="{% static 'portfolio/images/april-portrait.jpg' %}"
+                                    alt="Mobile portfolio preview"
+                                    class="mobile-mini-avatar"
+                                    loading="lazy"
+                                >
+                                <span class="mobile-mini-name">April Joy</span>
+                                <span class="mobile-mini-role">UI Design</span>
+                                <div class="mobile-mini-bars" aria-hidden="true">
+                                    <span></span><span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Translucent Project Information Panel -->
+                    <div class="project-info-panel glass-panel glass-specular reveal-up" style="--delay: 0.14s;">
+                        <span class="project-kicker">Featured Case Study &middot; 2026</span>
+                        <h3 class="project-title">{{ owner.project_title }}</h3>
+                        <p class="project-description">
+                            {{ owner.project_description }}
+                        </p>
+
+                        <div class="project-meta-grid">
+                            <div class="project-meta-block">
+                                <span class="pm-label">Project Owner</span>
+                                <span class="pm-value">{{ owner.name }}</span>
+                            </div>
+                            <div class="project-meta-block">
+                                <span class="pm-label">Focus Area</span>
+                                <span class="pm-value">{{ owner.focus }}</span>
+                            </div>
+                            <div class="project-meta-block">
+                                <span class="pm-label">Institution</span>
+                                <span class="pm-value">PSU &ndash; Rizal Campus</span>
+                            </div>
+                            <div class="project-meta-block">
+                                <span class="pm-label">Architecture</span>
+                                <span class="pm-value">Django 5.0.4 &amp; SQLite</span>
+                            </div>
+                        </div>
+
+                        <div class="project-stack-pills">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>Vanilla JS</span>
+                            <span>Liquid Glass UI</span>
+                            <span>Responsive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             7. PORTFOLIO / TOOLKIT / SKILLS
+             ================================================================ -->
+        <section id="toolkit" class="section toolkit-section">
+            <div class="container">
+                <div class="toolkit-header reveal-up">
+                    <div>
+                        <div class="section-eyebrow">
+                            <span class="eyebrow-index">06</span>
+                            <span class="eyebrow-line"></span>
+                            <span class="eyebrow-label">Portfolio &amp; Skills</span>
+                        </div>
+                        <h2 class="section-title">Creative &amp; Technical Toolkit</h2>
+                    </div>
+
+                    <!-- Interactive Category Filter -->
+                    <div class="toolkit-filter glass-pill" role="tablist" aria-label="Filter toolkit categories">
+                        <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Tools</button>
+                        <button type="button" class="filter-btn" data-filter="design" role="tab" aria-selected="false">Design</button>
+                        <button type="button" class="filter-btn" data-filter="dev" role="tab" aria-selected="false">Development</button>
+                    </div>
+                </div>
+
+                <div class="toolkit-categories">
+                    <!-- Category 1: DESIGN AND CREATIVE TOOLS -->
+                    <div class="toolkit-group reveal-up" data-category="design">
+                        <div class="toolkit-group-head">
+                            <h3 class="toolkit-group-title">Design and Creative Tools</h3>
+                            <span class="toolkit-count">04 Tools</span>
+                        </div>
+
+                        <div class="toolkit-list">
+                            <!-- Figma -->
+                            <div class="tool-tile glass-panel glass-specular">
+                                <div class="tool-logo-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 38 57" width="32" height="32" fill="none">
+                                        <path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" fill="#1ABCFE"/>
+                                        <path d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" fill="#0ACF83"/>
+                                        <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" fill="#FF7262"/>
+                                        <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" fill="#F24E1E"/>
+                                        <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" fill="#A259FF"/>
+                                    </svg>
+                                </div>
+                                <div class="tool-meta">
+                                    <span class="tool-tag">Primary UI Tool</span>
+                                    <h4 class="tool-name">Figma</h4>
+                                    <p class="tool-role">Interface Design, Wireframing &amp; Prototyping</p>
+                                </div>
+                            </div>
+
+                            <!-- Adobe Photoshop -->
+                            <div class="tool-tile glass-panel glass-specular">
+                                <div class="tool-logo-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 48 48" width="36" height="36">
+                                        <rect width="48" height="48" rx="10" fill="#001E36"/>
+                                        <text x="50%" y="64%" text-anchor="middle" fill="#31A8FF" font-family="Poppins, sans-serif" font-weight="700" font-size="22">Ps</text>
+                                    </svg>
+                                </div>
+                                <div class="tool-meta">
+                                    <span class="tool-tag">Raster Craft</span>
+                                    <h4 class="tool-name">Adobe Photoshop</h4>
+                                    <p class="tool-role">Photo Retouching, Color Grading &amp; Visuals</p>
+                                </div>
+                            </div>
+
+                            <!-- Adobe Illustrator -->
+                            <div class="tool-tile glass-panel glass-specular">
+                                <div class="tool-logo-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 48 48" width="36" height="36">
+                                        <rect width="48" height="48" rx="10" fill="#330000"/>
+                                        <text x="50%" y="64%" text-anchor="middle" fill="#FF9A00" font-family="Poppins, sans-serif" font-weight="700" font-size="22">Ai</text>
+                                    </svg>
+                                </div>
+                                <div class="tool-meta">
+                                    <span class="tool-tag">Vector Design</span>
+                                    <h4 class="tool-name">Adobe Illustrator</h4>
+                                    <p class="tool-role">Scalable Icons, Branding &amp; Illustrations</p>
+                                </div>
+                            </div>
+
+                            <!-- Canva -->
+                            <div class="tool-tile glass-panel glass-specular">
+                                <div class="tool-logo-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 48 48" width="36" height="36">
+                                        <defs>
+                                            <linearGradient id="canvaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#00C4CC"/>
+                                                <stop offset="55%" stop-color="#4B66EA"/>
+                                                <stop offset="100%" stop-color="#7D2AE8"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <circle cx="24" cy="24" r="23" fill="url(#canvaGrad)"/>
+                                        <text x="50%" y="63%" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-style="italic" font-weight="700" font-size="14">Canva</text>
+                                    </svg>
+                                </div>
+                                <div class="tool-meta">
+                                    <span class="tool-tag">Visual Content</span>
+                                    <h4 class="tool-name">Canva</h4>
+                                    <p class="tool-role">Presentations, Moodboards &amp; Editorial Graphics</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: DEVELOPMENT TOOLS -->
+                    <div class="toolkit-group reveal-up" style="--delay: 0.12s;" data-category="dev">
+                        <div class="toolkit-group-head">
+                            <h3 class="toolkit-group-title">Development Tools</h3>
+                            <span class="toolkit-count">04 Tools</span>
+                        </div>
+
+                        <div class="toolkit-list">
+                            <!-- Visual Studio Code -->
+                            <div class="tool-tile glass-panel glass-specular">
+                                <div class="tool-logo-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+                                        <path d="M35.5 5.2L19.4 20.1 10.6 13.4 6.5 15.6v16.8l4.1 2.2 8.8-6.7 16.1 14.9 6-2.9V8.1l-6-2.9Z" fill="#0065A9"/>
+                                        <path d="M35.5 5.2L19.4 20.1 6.5 32.4l4.1 2.2 24.9-18.8 6 2.9V8.1l-6-2.9Z" fill="#007ACC"/>
+                                        <path d="M35.5 42.8L19.4 27.9 6.5 15.6l4.1-2.2 24.9 18.8 6-2.9v10.6l-6 2.9Z" fill="#1F9CF0"/>
+                                        <path d="M35.5 5.2v37.6l6-2.9V8.1l-6-2.9Z" fill="#32B5F1"/>
+                                    </svg>
+                                </div>
+                                <div class="tool-meta">
+                                    <span class="tool-tag">Workspace</span>
+                                    <h4 class="tool-name">Visual Studio Code</h4>
+                                    <p class="tool-role">Modern Code Editor &amp; Development Environment</p>
+                                </div>
+                            </div>
+
+                            <!-- HTML5 -->
+                            <div class="tool-tile glass-panel glass-specular">
+                                <div class="tool-logo-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+                                        <path d="M8 5l3 34 13 4 13-4 3-34H8Z" fill="#E34F26"/>
+                                        <path d="M24 8v32l10.5-3.2L37 8H24Z" fill="#EF652A"/>
+                                        <path d="M24 17.5h-6.8l-.5-5.2H24V7.2h-12l1.4 15.4H24v-5.1ZM24 30.8l-5.6-1.5-.4-4h-5.1l.7 8 10.4 2.9v-5.4Z" fill="#EBEBEB"/>
+                                        <path d="M24 17.5v5.1h6.2l-.6 6.7-5.6 1.5v5.4l10.4-2.9 1.4-15.8H24ZM24 7.2v5.1h11.6l.4-5.1H24Z" fill="#FFFFFF"/>
+                                    </svg>
+                                </div>
+                                <div class="tool-meta">
+                                    <span class="tool-tag">Markup</span>
+                                    <h4 class="tool-name">HTML5</h4>
+                                    <p class="tool-role">Semantic Structure &amp; Accessible Foundations</p>
+                                </div>
+                            </div>
+
+                            <!-- CSS3 -->
+                            <div class="tool-tile glass-panel glass-specular">
+                                <div class="tool-logo-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+                                        <path d="M8 5l3 34 13 4 13-4 3-34H8Z" fill="#1572B6"/>
+                                        <path d="M24 8v32l10.5-3.2L37 8H24Z" fill="#33A9DC"/>
+                                        <path d="M24 17.5h-10.2l.5 5.1H24v-5.1Zm0-10.3H12l.5 5.1H24V7.2Zm0 23.6-5.6-1.5-.4-4h-5.1l.7 8 10.4 2.9v-5.4Z" fill="#EBEBEB"/>
+                                        <path d="M35.5 17.5l.5-5.2H24v-5.1h12l-1.4 15.4H24v-5.1h6.2l-.6 6.7-5.6 1.5v5.4l10.4-2.9 1.1-10.7Z" fill="#FFFFFF"/>
+                                    </svg>
+                                </div>
+                                <div class="tool-meta">
+                                    <span class="tool-tag">Styling</span>
+                                    <h4 class="tool-name">CSS3</h4>
+                                    <p class="tool-role">Responsive Layouts, Glass Surfaces &amp; Motion</p>
+                                </div>
+                            </div>
+
+                            <!-- JavaScript -->
+                            <div class="tool-tile glass-panel glass-specular">
+                                <div class="tool-logo-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 48 48" width="36" height="36">
+                                        <rect width="48" height="48" rx="8" fill="#F7DF1E"/>
+                                        <text x="74%" y="80%" text-anchor="end" fill="#1E1E1E" font-family="Poppins, sans-serif" font-weight="800" font-size="22">JS</text>
+                                    </svg>
+                                </div>
+                                <div class="tool-meta">
+                                    <span class="tool-tag">Interactivity</span>
+                                    <h4 class="tool-name">JavaScript</h4>
+                                    <p class="tool-role">Dynamic UI States &amp; Fluid Micro-Interactions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             8. CONTACT SECTION — DJANGO-POWERED LIQUID GLASS FORM
+             ================================================================ -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="contact-layout">
+                    <!-- Left Editorial Info -->
+                    <div class="contact-editorial reveal-up">
+                        <div class="section-eyebrow">
+                            <span class="eyebrow-index">07</span>
+                            <span class="eyebrow-line"></span>
+                            <span class="eyebrow-label">Get In Touch</span>
+                        </div>
+
+                        <h2 class="contact-headline">
+                            Let&rsquo;s Create Something <span class="headline-accent">Beautiful</span> Together.
+                        </h2>
+
+                        <p class="contact-intro">
+                            Whether you have a UI design idea, a student collaboration, or simply want to connect over design, baking, or photography &mdash; I&rsquo;d love to hear from you.
+                        </p>
+
+                        <div class="contact-details-list">
+                            <a href="tel:{{ owner.phone }}" class="contact-detail-card glass-panel glass-specular">
+                                <span class="contact-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <span class="cd-label">Phone</span>
+                                    <span class="cd-value">{{ owner.phone }}</span>
+                                </div>
+                            </a>
+
+                            <a href="mailto:{{ owner.email }}" class="contact-detail-card glass-panel glass-specular">
+                                <span class="contact-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <span class="cd-label">Email</span>
+                                    <span class="cd-value">{{ owner.email }}</span>
+                                </div>
+                            </a>
+
+                            <div class="contact-detail-card glass-panel glass-specular">
+                                <span class="contact-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <span class="cd-label">Location</span>
+                                    <span class="cd-value">{{ owner.address }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Liquid Glass Contact Form -->
+                    <div class="contact-form-panel glass-panel glass-specular reveal-up" style="--delay: 0.14s;">
+                        <h3 class="form-panel-title">Send a Message</h3>
+                        <p class="form-panel-sub">All messages are safely stored and delivered directly to April Joy.</p>
+
+                        <!-- Server-rendered Django Messages + Dynamic AJAX Feedback -->
+                        <div id="formFeedback" class="form-feedback" aria-live="polite">
+                            {% if messages %}
+                                {% for message in messages %}
+                                    <div class="alert-glass alert-{{ message.tags|default:'info' }}">
+                                        {{ message }}
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+
+                        <form method="post" action="{% url 'home' %}#contact" id="contactForm" class="glass-form" novalidate>
+                            {% csrf_token %}
+
+                            <div class="form-row-two">
+                                <div class="form-group">
+                                    <label for="id_full_name" class="form-label">Full Name</label>
+                                    {{ form.full_name }}
+                                    <span class="field-error" data-error-for="full_name">
+                                        {% if form.full_name.errors %}{{ form.full_name.errors.0 }}{% endif %}
+                                    </span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="id_email" class="form-label">Email Address</label>
+                                    {{ form.email }}
+                                    <span class="field-error" data-error-for="email">
+                                        {% if form.email.errors %}{{ form.email.errors.0 }}{% endif %}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="id_subject" class="form-label">Subject</label>
+                                {{ form.subject }}
+                                <span class="field-error" data-error-for="subject">
+                                    {% if form.subject.errors %}{{ form.subject.errors.0 }}{% endif %}
+                                </span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="id_message" class="form-label">Message</label>
+                                {{ form.message }}
+                                <span class="field-error" data-error-for="message">
+                                    {% if form.message.errors %}{{ form.message.errors.0 }}{% endif %}
+                                </span>
+                            </div>
+
+                            <button type="submit" class="btn-glass-primary btn-submit" id="submitBtn">
+                                <span class="btn-label">Send Message</span>
+                                <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Editorial Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner glass-panel">
+            <div class="footer-left">
+                <span class="footer-brand">April Joy R. Coming</span>
+                <span class="footer-sub">{{ owner.school }} &middot; {{ owner.address }}</span>
+            </div>
+            <div class="footer-right">
+                <span class="footer-copy">&copy; 2026 Crafted with warmth &amp; UI care.</span>
+                <a href="#home" class="back-to-top" aria-label="Back to top">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'portfolio/js/main.js' %}" defer></script>
+</body>
+</html>
